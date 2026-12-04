@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Student Profile</title>
+    <style>
+        /* 1. INHERITANCE: Child text automatically gets this font and color */
+        body {
+            font-family: Arial, sans-serif;
+            color: #333;
+        }
+
+        /* 2. ELEMENT SELECTOR: Targets all <p> tags */
+        p {
+            font-size: 16px;
+        }
+
+        /* 3. CLASS SELECTOR: Reusable style */
+        .highlight {
+            color: green;
+        }
+
+        /* 4. ID SELECTOR: Unique style (Wins over Element and Class!) */
+        #main-name {
+            color: blue;
+        }
+
+        /* 5. ATTRIBUTE SELECTOR: Targets links opening in a new tab */
+        a[target="_blank"] {
+            color: orange;
+        }
+
+        /* 6. COMBINED SELECTOR: Targets <p> tags ONLY inside .bio */
+        .bio p {
+            background-color: #f0f0f0;
+            padding: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SPECIFICITY DEMO: 
+       h1 is gray (inherited), .highlight tries to make it green, 
+       but #main-name wins and turns it BLUE. -->
+    <h1 id="main-name" class="highlight">Abhinav Gupta</h1>
+
+    <!-- Uses Element (<p>) + Class (.highlight) -->
+    <p class="highlight">Course: Computer Science</p>
+
+    <!-- Uses Combined Selector (.bio p) -->
+    <div class="bio">
+        <p>I am learning HTML and CSS basics.</p>
+    </div>
+
+    <!-- Uses Attribute Selector (a[target="_blank"]) -->
+    <a href="https://github.com/mrabhinavg" target="_blank">My GitHub</a>
+
+</body>
+
+</html>

@@ -1,0 +1,45 @@
+<!--
+Client–server architecture is a distributed computing model where a client application requests services or resources from a centralized server over a network. On the web, this communication relies on the Hypertext Transfer Protocol (HTTP), where a web browser acts as the client and a web server delivers webpages, data, or files.
+Core Components of Client–Server Architecture
+
+• The Client. A front-end device or software application (such as Google Chrome, Safari, or a mobile app) that initiates communication by requesting data and rendering the user interface.
+• The Server. A powerful, always-on back-end computer or software system that listens for incoming connections, processes business logic, interacts with databases, and sends back the requested resources.
+• The Network & HTTP. The communication bridge (typically the internet) using HTTP or HTTPS (secure HTTP) to format messages into structured Requests and Responses.
+
+How the HTTP Request–Response Cycle Works
+
+1. Connection. You enter a URL (like https://google.com) into your browser, which resolves the domain name to an IP address via DNS and establishes a network connection.
+2. HTTP Request. The client sends a formatted text message to the server containing:
+	• Method. The action to perform (e.g., GET to retrieve data, POST to submit data).
+	• Path & Headers. The specific resource requested (e.g., /index.html) and metadata like browser type (User-Agent) or accepted formats.
+	• Body (Optional). Data sent to the server, such as login credentials or form inputs.
+3. Server Processing. The server receives the request, runs any necessary code or database queries, and prepares the output.
+4. HTTP Response. The server sends a message back to the client containing:
+	• Status Code. A 3-digit number indicating the outcome (e.g., 200 OK for success, 404 Not Found for a missing page, 500 Internal Server Error).
+	• Headers. Metadata describing the response, such as Content-Type (e.g., text/html or application/json) and caching rules.
+	• Body. The actual content requested, such as HTML code, CSS stylesheets, images, or JSON data.
+
+How to Observe HTTP Traffic Using Browser Developer Tools
+
+We can inspect live HTTP requests and responses directly in modern browsers like Google Chrome DevTools or Firefox Developer Tools.
+
+Step 1: Open the Network Panel
+
+1. Open any webpage in your browser.
+2. Right-click anywhere on the page and select Inspect (or press F12 / Ctrl + Shift + I on Windows, Cmd + Option + I on Mac).
+3. Click the Network tab at the top of the Developer Tools panel.
+
+Step 2: Capture Traffic
+
+1. Reload the webpage (Ctrl + R or Cmd + R) while the Network tab is open.
+2. Watch as rows populate in the network log—each row represents an individual HTTP request made to load the page (HTML document, stylesheets, scripts, and images).
+
+Step 3: Inspect a Request and Response
+
+1. Click on the very first item in the list (usually the domain name or main HTML document).
+2. Explore the sub-tabs that appear on the right:
+	• Headers. View the General section (Request URL, Request Method, Status Code) along with Response Headers and Request Headers.
+	• Payload (or Request). Inspect query parameters or form data sent to the server (visible on POST requests or URLs with ?key=value).
+	• Preview / Response. View the raw data returned by the server, such as HTML markup or formatted JSON.
+	• Timing. See a breakdown of how many milliseconds the browser spent waiting for the server (TTFB) and downloading the content.
+-->

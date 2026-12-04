@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Card Layout</title>
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #f8fafc;
+            font-family: sans-serif;
+        }
+
+        .card {
+            width: 320px;
+            height: 430px;
+            margin: 40px auto;
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background-color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background-color: #e2e8f0;
+            margin-bottom: 14px;
+        }
+
+        .card-body {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-title {
+            margin: 0 0 8px 0;
+            font-size: 1.25rem;
+            color: #0f172a;
+        }
+
+        .card-description {
+            margin: 0 0 16px 0;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            color: #475569;
+        }
+
+        .card-price {
+            margin: auto 0 14px 0;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .card-button {
+            width: 100%;
+            height: 42px;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            background-color: #2563eb;
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .card-button:hover {
+            background-color: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <img src="image.jpg" alt="Cloud Hosting Pro" class="card-image">
+        <div class="card-body">
+            <h3 class="card-title">Cloud Hosting Pro</h3>
+            <p class="card-description">High-speed dedicated servers with 99.9% uptime and 24/7 priority support.</p>
+            <div class="card-price">₹1,499 / mo</div>
+            <button class="card-button">Get Started</button>
+        </div>
+    </div>
+
+</body>
+
+</html>

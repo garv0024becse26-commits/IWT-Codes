@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple CSS Motion</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    /* 1. KEYFRAME ANIMATIONS */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
+
+    /* Animated Header & Badge */
+    .hero {
+      animation: fadeIn 0.8s ease-out;
+      margin-bottom: 40px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #38bdf8;
+      color: #0f172a;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 13px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* 2. BUTTON (Transition + Transform) */
+    .btn {
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      background: #7dd3fc;
+      transform: translateY(-3px) scale(1.05);
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+    }
+
+    /* 3. CARDS & IMAGES (Transition + Transform) */
+    .cards {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #1e293b;
+      width: 260px;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.1) rotate(2deg);
+    }
+
+    .card-text {
+      padding: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <span class="badge">Pure CSS</span>
+    <h1>Simple Motion Website</h1>
+    <p>Hover over the button, cards, and images below.</p>
+    <button class="btn">Hover & Click Me</button>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <img src="art2.jpg" alt="Art 1" />
+      <div class="card-text">
+        <h3>Card Lift</h3>
+        <p>Uses <code>translateY(-10px)</code> on hover.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="art1.jpg" alt="Art 2" />
+      <div class="card-text">
+        <h3>Image Zoom</h3>
+        <p>Uses <code>scale(1.1) rotate(2deg)</code>.</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <style>
+        body {
+            margin: 0px;
+            padding: 0px;
+        }
+
+        .heading {
+            text-align: center;
+            min-height: 12vh;
+            font-size: 2.5rem;
+            font-weight: bold;
+            background-color: blue;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .customstyling {
+            height: 88vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .products {
+            display: flex;
+            flex-direction: column;
+            border: 2px solid black;
+            justify-content: space-between;
+            height: 100%;
+            padding: 0px;
+            margin-left: -2px
+        }
+
+        img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: contain;
+        }
+
+        .text {
+            display: flex;
+            width: 100%;
+            border-top: 2px solid black;
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+            min-height: 70px;
+            word-break: break-word;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="heading">
+        <div>Welcome to my shop</div>
+    </div>
+    <div class="container customstyling">
+        <div class="row w-100">
+            <div class="col-3 products">
+                <div><img src="Ram.jpg" alt="Not Loading..."></div>
+                <div class="text">Kingston FURY Beast RGB DDR5 32GB(2x16GB)</div>
+            </div>
+            <div class="col-3 products">
+                <div><img src="GPU.jpg" alt="Not Loading..."></div>
+                <div class="text">ASUS ROG Astral GeForce RTX 5090</div>
+            </div>
+            <div class="col-3 products">
+                <div><img src="CPU.jpg" alt="Not Loading..."></div>
+                <div class="text">AMD Ryzen 9 9950X3D2</div>
+            </div>
+            <div class="col-3 products">
+                <div><img src="SSD.jpg" alt="Not Loading..."></div>
+                <div class="text">Samsung 9100 PRO NVMe PCie 5.0 M.2 2280</div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

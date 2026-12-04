@@ -1,0 +1,53 @@
+/* ELEMENT SELECTOR & GLOBAL TYPOGRAPHY */
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    /* Font stack */
+    font-size: 16px;
+    /* Base size in pixels (px) */
+    line-height: 1.6;
+    /* Unitless line height for readability */
+    color: #2c3e50;
+    /* Hex color code */
+    background-color: #f4f7f6;
+    margin: 0;
+    padding: 2rem;
+    /* Relative unit: 2 x root font size (32px) */
+}
+
+/* ID SELECTOR (#) */
+#main-container {
+    max-width: 800px;
+    /* Pixel unit */
+    margin: 0 auto;
+    /* Centers the container */
+    background-color: #ffffff;
+    padding: 5%;
+    /* Percentage unit relative to parent width */
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    /* RGBA color with transparency */
+}
+
+/* CLASS SELECTOR (.) & TEXT STYLING */
+.lead-text {
+    font-size: 1.25em;
+    /* Relative to parent font size */
+    font-weight: 300;
+    color: hsl(210, 29%, 40%);
+    /* HSL color format */
+    letter-spacing: 0.5px;
+}
+
+.highlight-box {
+    background-color: rgb(232, 244, 253);
+    /* RGB color format */
+    border-left: 4px solid #3498db;
+    padding: 15px;
+    margin: 20px 0;
+}
+
+/* DESCENDANT SELECTOR */
+.highlight-box p {
+    margin: 0;
+    font-style: italic;
+}

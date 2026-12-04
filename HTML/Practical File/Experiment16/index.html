@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Pseudo Demo</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            width: 300px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+            transition: 0.2s;
+        }
+
+        /* Pseudo-class: Lifts card on hover */
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Pseudo-element ::before: Adds a floating badge */
+        .card::before {
+            content: "🔥 HOT";
+            position: absolute;
+            top: -12px;
+            right: 15px;
+            background: #ff4757;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        /* Pseudo-elements ::before & ::after: Adds quotes */
+        p::before {
+            content: "“";
+            color: #1e90ff;
+            font-size: 20px;
+        }
+
+        p::after {
+            content: "”";
+            color: #1e90ff;
+            font-size: 20px;
+        }
+
+        button {
+            background: #1e90ff;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* Pseudo-element ::after: Adds an arrow */
+        button::after {
+            content: " →";
+        }
+
+        /* Combining :hover and ::after */
+        button:hover {
+            background: #3742fa;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h2>Quick Card</h2>
+        <p>No extra HTML tags needed for the badge or quotes!</p>
+        <button>Click Me</button>
+    </div>
+
+</body>
+
+</html>

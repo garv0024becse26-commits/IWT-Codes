@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- 1. Makes the page fit properly on phone screens -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple News Portal</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            /* Relative unit (rem): scales nicely across devices */
+            font-size: 1rem;
+        }
+
+        /* Header */
+        header {
+            background: #222;
+            color: white;
+            text-align: center;
+            /* Viewport unit (vw) + Relative unit (rem) */
+            padding: 1.5rem 5vw;
+        }
+
+        /* Main Container (Mobile First: 1 column by default) */
+        .container {
+            width: 90vw;
+            /* Takes 90% of the screen width */
+            margin: 1.5rem auto;
+            /* Centers the container */
+            display: grid;
+            grid-template-columns: 1fr;
+            /* 1 column on phones */
+            gap: 1rem;
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: #0056b3;
+            color: white;
+            height: 25vh;
+            /* Takes 25% of the screen height */
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+        }
+
+        /* News Cards */
+        .card {
+            background: white;
+            padding: 1.2rem;
+            border-radius: 0.5rem;
+        }
+
+        .card h2 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* 2. TABLET BREAKPOINT (Screens 600px and wider) */
+        @media (min-width: 600px) {
+            .container {
+                grid-template-columns: 1fr 1fr;
+                /* Switches to 2 columns */
+            }
+
+            .hero {
+                grid-column: span 2;
+                /* Hero stretches across both columns */
+            }
+        }
+
+        /* 3. DESKTOP BREAKPOINT (Screens 900px and wider) */
+        @media (min-width: 900px) {
+            .container {
+                grid-template-columns: 1fr 1fr 1fr;
+                /* Switches to 3 columns */
+            }
+
+            .hero {
+                grid-column: span 3;
+                /* Hero stretches across all 3 columns */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Daily News</h1>
+    </header>
+
+    <main class="container">
+        <!-- Top Story -->
+        <section class="hero">
+            <h2>Breaking News: Tech Summit Begins Today</h2>
+            <p>Leaders gather to discuss the future of AI and green energy.</p>
+        </section>
+
+        <!-- News Articles -->
+        <article class="card">
+            <h2>Sports Update</h2>
+            <p>The national team wins a thrilling final match.</p>
+        </article>
+
+        <article class="card">
+            <h2>Market Watch</h2>
+            <p>Local tech startups see record growth this quarter.</p>
+        </article>
+
+        <article class="card">
+            <h2>Weather Alert</h2>
+            <p>Clear skies and pleasant temperatures expected all week.</p>
+        </article>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Styling Demo</title>
+
+    <!-- 1. EXTERNAL CSS LINK -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- 2. INTERNAL CSS -->
+    <style>
+        /* Element Selector */
+        h1 {
+            color: #1a5276;
+            font-family: Georgia, serif;
+            /* Contrasting serif font for headings */
+            font-size: 2.5rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 2px solid #1a5276;
+            padding-bottom: 10px;
+        }
+
+        /* Grouping Selector */
+        h2,
+        h3 {
+            color: #2980b9;
+            margin-top: 1.5rem;
+        }
+
+        /* Pseudo-class Selector */
+        a:hover {
+            color: #e74c3c;
+            text-decoration: underline;
+        }
+
+        .text-decoration-demo {
+            text-decoration: underline wavy #e67e22;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="main-container">
+        <!-- Styled via Internal CSS (h1) -->
+        <h1>CSS Styling Showcase</h1>
+
+        <!-- Styled via External CSS (.lead-text) -->
+        <p class="lead-text">
+            This paragraph demonstrates external CSS using a class selector, HSL colors, and relative 'em' units.
+        </p>
+
+        <h2>Typography & Text Styling</h2>
+        <p>
+            Standard body text uses a clean sans-serif font defined in the external stylesheet.
+            Here is an example of <span class="text-decoration-demo">wavy text decoration</span> styled via internal
+            CSS.
+        </p>
+
+        <!-- Styled via External CSS (.highlight-box and descendant selector) -->
+        <div class="highlight-box">
+            <p>
+                "This quote box uses an RGB background color, percentage padding, and italic font styling."
+            </p>
+        </div>
+
+        <!-- 3. INLINE CSS (Highest Specificity) -->
+        <p
+            style="color: #ffffff; background-color: #c0392b; padding: 12px; border-radius: 5px; text-align: center; font-weight: bold;">
+            This alert banner is styled using Inline CSS, which overrides external and internal rules!
+        </p>
+    </div>
+
+</body>
+
+</html>

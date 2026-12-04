@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - UniPortal</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #f4f6f8;
+            color: #1a1a1a;
+            line-height: 1.5;
+        }
+
+        /* Skip Link for Keyboard Users */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #1e3a8a;
+            color: #fff;
+            padding: 0.5rem 1rem;
+            z-index: 100;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* High-visibility keyboard focus ring */
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 3px solid #f59e0b;
+            outline-offset: 2px;
+        }
+
+        header {
+            background: #1e3a8a;
+            color: #fff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.25rem;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            font-size: 0.95rem;
+        }
+
+        main {
+            max-width: 700px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #0f172a;
+        }
+
+        section {
+            background: #fff;
+            padding: 1.25rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            border: 1px solid #cbd5e1;
+        }
+
+        h2 {
+            font-size: 1.15rem;
+            margin-bottom: 0.75rem;
+            color: #1e3a8a;
+        }
+
+        .row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 140px;
+            background: #f8fafc;
+            padding: 0.75rem;
+            border-radius: 4px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .stat-label {
+            display: block;
+            font-size: 0.875rem;
+            color: #475569;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 1.35rem;
+            font-weight: bold;
+            color: #0f172a;
+        }
+
+        .form-group {
+            margin-top: 0.85rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+        }
+
+        input,
+        select,
+        button {
+            width: 100%;
+            padding: 0.6rem;
+            border: 1px solid #64748b;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        button {
+            background: #1d4ed8;
+            color: #fff;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        button:hover {
+            background: #1e40af;
+        }
+
+        .alert {
+            padding: 0.75rem 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            background: #e0f2fe;
+            color: #0c4a6e;
+            border-left: 4px solid #0284c7;
+        }
+
+        #sent {
+            display: none;
+            background: #dcfce7;
+            color: #14532d;
+            border-left-color: #16a34a;
+        }
+
+        #sent:target {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #sent a {
+            color: #14532d;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.875rem;
+            color: #475569;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Skip Navigation Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Semantic Header & Navigation -->
+    <header>
+        <div class="brand">
+            <!-- Accessible SVG Logo with alt-equivalent role and aria-label -->
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                role="img" aria-label="UniPortal University Crest">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
+            <span>UniPortal</span>
+        </div>
+        <nav aria-label="Primary Navigation">
+            <ul>
+                <li><a href="#stats">Dashboard</a></li>
+                <li><a href="#help">Support</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Landmark -->
+    <main id="main-content" tabindex="-1">
+        <h1>Student Dashboard</h1>
+
+        <!-- Live Region for Important Notices -->
+        <div class="alert" role="status" aria-live="polite">
+            <strong>Notice:</strong> Exam registration closes Friday at 5:00 PM.
+        </div>
+
+        <!-- Confirmation Alert -->
+        <div id="sent" class="alert" role="alert">
+            <span>Your support request has been sent!</span>
+            <a href="#help" aria-label="Close confirmation message">Close</a>
+        </div>
+
+        <!-- Academic Overview Section -->
+        <section id="stats" aria-labelledby="stats-heading">
+            <h2 id="stats-heading">Academic Overview</h2>
+            <div class="row">
+                <div class="card">
+                    <span class="stat-label" id="gpa-label">Current GPA</span>
+                    <p class="stat-value" aria-labelledby="gpa-label">9.85</p>
+                </div>
+                <div class="card">
+                    <span class="stat-label" id="credits-label">Enrolled Credits</span>
+                    <p class="stat-value" aria-labelledby="credits-label">16</p>
+                </div>
+                <div class="card">
+                    <span class="stat-label" id="attendance-label">Attendance Rate</span>
+                    <p class="stat-value" aria-labelledby="attendance-label">94%</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Accessible Support Form -->
+        <section id="help" aria-labelledby="help-heading">
+            <h2 id="help-heading">Quick Help Form</h2>
+            <form action="#sent">
+                <div class="form-group">
+                    <label for="student-id">Student ID <span aria-hidden="true">*</span></label>
+                    <input type="text" id="student-id" name="studentId" placeholder="e.g., STU-202601"
+                        autocomplete="username" required aria-required="true" aria-describedby="id-hint">
+                    <small id="id-hint" class="stat-label">Enter the 8-character ID found on your student card.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="department">Support Department</label>
+                    <select id="department" name="department">
+                        <option value="advising">Academic Advising</option>
+                        <option value="it">IT Support</option>
+                        <option value="registrar">Registrar &amp; Exams</option>
+                    </select>
+                </div>
+
+                <button type="submit">Send Request</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 UniPortal Student Services. Need urgent assistance? Call <a
+                href="tel:+1234567890">1234567890</a>.</p>
+    </footer>
+
+</body>
+
+</html>
